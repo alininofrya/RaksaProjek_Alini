@@ -39,11 +39,13 @@
             android:padding="16dp">
 
             <com.google.android.material.textfield.TextInputLayout
+                android:textColorHint="@color/gray_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Judul">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:textColor="@color/navy"
                     android:id="@+id/etTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -51,12 +53,14 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
+                android:textColorHint="@color/gray_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:hint="Isi catatan">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:textColor="@color/navy"
                     android:id="@+id/etContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
