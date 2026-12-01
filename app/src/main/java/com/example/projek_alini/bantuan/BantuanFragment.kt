@@ -7,9 +7,9 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import com.example.projek_alini.R
 import com.example.projek_alini.databinding.FragmentBantuanBinding
 import com.google.android.material.snackbar.Snackbar
 
@@ -27,19 +27,18 @@ class BantuanFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val layanan = arrayOf(
-            "Darurat Umum - 112",
-            "Ambulans/IGD - 119",
-            "Polisi - 110",
-            "Pemadam Kebakaran - 113",
-            "Basarnas/SAR - 115"
+        val layanan = listOf(
+            Layanan("Darurat Umum", "112", "Layanan darurat terpadu", R.drawable.ic_sos, "#E63946"),
+            Layanan("Ambulans / IGD", "119", "Ambulans dan gawat darurat", R.drawable.ic_ambulans, "#1450A0"),
+            Layanan("Polisi", "110", "Kepolisian", R.drawable.ic_shield, "#02082E"),
+            Layanan("Pemadam Kebakaran", "113", "Kebakaran dan penyelamatan", R.drawable.ic_bakar, "#F4A261"),
+            Layanan("Basarnas / SAR", "115", "Pencarian dan pertolongan", R.drawable.ic_sar, "#7DBF22")
         )
 
-        binding.lvLayanan.adapter =
-            ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, layanan)
+        binding.lvLayanan.adapter = LayananAdapter(requireContext(), layanan)
 
         binding.lvLayanan.setOnItemClickListener { _, _, position, _ ->
-            val nomor = layanan[position].substringAfterLast("- ").trim()
+            val nomor = layanan[position].nomor
             Log.d("BantuanFragment", "Hubungi $nomor")
             Toast.makeText(requireContext(), "Menghubungi $nomor", Toast.LENGTH_SHORT).show()
             startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$nomor")))

@@ -19,7 +19,10 @@
         android:layout_height="0dp"
         android:layout_marginTop="12dp"
         android:layout_weight="1"
-        android:background="@drawable/bg_rounded_container" />
+        android:clipToPadding="false"
+        android:divider="@null"
+        android:dividerHeight="12dp"
+        android:padding="4dp" />
 
     <Button
         android:id="@+id/btnBagikan"
