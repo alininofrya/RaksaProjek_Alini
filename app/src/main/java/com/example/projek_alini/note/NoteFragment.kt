@@ -5,29 +5,25 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.projek_alini.data.AppDatabase
-import com.example.projek_alini.data.entity.NoteEntity
+import com.example.projek_alini.data.api.RetrofitClient
+import com.example.projek_alini.data.model.Note
 import com.example.projek_alini.databinding.FragmentNoteBinding
 import kotlinx.coroutines.launch
 
 class NoteFragment : Fragment() {
-
     private var _binding: FragmentNoteBinding? = null
     private val binding get() = _binding!!
-
-    private lateinit var db: AppDatabase
     private lateinit var adapter: NoteAdapter
-    private val notes = mutableListOf<NoteEntity>()
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         _binding = FragmentNoteBinding.inflate(inflater, container, false)
         return binding.root
@@ -35,42 +31,65 @@ class NoteFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
         (requireActivity() as AppCompatActivity).supportActionBar?.title = "Catatan Darurat"
 
-        db = AppDatabase.getInstance(requireContext())
-
-        adapter = NoteAdapter(notes) { note -> deleteNote(note) }
+        adapter = NoteAdapter(
+            onEdit = { note -> openForm(note) },
+            onDelete = { note -> confirmDelete(note) }
+        )
         binding.rvNotes.layoutManager = LinearLayoutManager(requireContext())
         binding.rvNotes.adapter = adapter
-        binding.rvNotes.addItemDecoration(
-            DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL)
-        )
-
-        binding.fabAddNote.setOnClickListener {
-            startActivity(Intent(requireContext(), NoteFormActivity::class.java))
-        }
+        binding.fabAddNote.setOnClickListener { openForm() }
     }
 
     override fun onResume() {
         super.onResume()
-        if (_binding != null) fetchNotes()
+        if (_binding != null) loadNotes()
     }
 
-    private fun fetchNotes() {
+    private fun openForm(note: Note? = null) {
+        val intent = Intent(requireContext(), NoteFormActivity::class.java)
+        if (note != null) {
+            intent.putExtra("id", note.id)
+            intent.putExtra("title", note.title)
+            intent.putExtra("content", note.content)
+        }
+        startActivity(intent)
+    }
+
+    private fun loadNotes() {
         viewLifecycleOwner.lifecycleScope.launch {
-            val result = db.noteDao().getAll()
-            notes.clear()
-            notes.addAll(result)
-            adapter.notifyDataSetChanged()
+            try {
+                val notes = RetrofitClient.service.getNotes(RetrofitClient.API_KEY)
+                if (_binding == null) return@launch
+                adapter.updateNotes(notes)
+                binding.tvEmpty.isVisible = notes.isEmpty()
+            } catch (e: Exception) {
+                if (_binding != null) {
+                    Toast.makeText(requireContext(), "Gagal memuat catatan", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 
-    private fun deleteNote(note: NoteEntity) {
-        viewLifecycleOwner.lifecycleScope.launch {
-            db.noteDao().delete(note)
-            fetchNotes()
-        }
+    private fun confirmDelete(note: Note) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Hapus catatan")
+            .setMessage("Hapus catatan '${note.title}'?")
+            .setNegativeButton("Batal", null)
+            .setPositiveButton("Hapus") { _, _ ->
+                viewLifecycleOwner.lifecycleScope.launch {
+                    try {
+                        val response = RetrofitClient.service.deleteNote(
+                            RetrofitClient.API_KEY, "eq.${note.id}"
+                        )
+                        if (response.isSuccessful) loadNotes()
+                        else Toast.makeText(requireContext(), "Gagal: ${response.code()}", Toast.LENGTH_SHORT).show()
+                    } catch (e: Exception) {
+                        Toast.makeText(requireContext(), "Koneksi gagal", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }.show()
     }
 
     override fun onDestroyView() {

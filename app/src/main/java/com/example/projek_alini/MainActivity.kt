@@ -20,6 +20,7 @@ import com.example.projek_alini.cari.CariFragment
 import com.example.projek_alini.databinding.ActivityMainBinding
 import com.example.projek_alini.note.NoteFragment
 import com.example.projek_alini.profil.ProfilFragment
+import com.example.projek_alini.riwayat.RiwayatFragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -86,6 +87,10 @@ class MainActivity : AppCompatActivity() {
         return when (item.itemId) {
             R.id.action_note -> {
                 replaceFragment(NoteFragment())
+                true
+            }
+            R.id.action_riwayat -> {
+                replaceFragment(RiwayatFragment())
                 true
             }
             R.id.action_web -> {

@@ -50,6 +50,10 @@
             android:name=".note.NoteFormActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".riwayat.RiwayatFormActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

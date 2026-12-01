@@ -6,6 +6,10 @@
         android:title="Catatan Darurat"
         app:showAsAction="never" />
     <item
+        android:id="@+id/action_riwayat"
+        android:title="Riwayat Pertolongan"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_web"
         android:title="Halodoc"
         app:showAsAction="never" />
