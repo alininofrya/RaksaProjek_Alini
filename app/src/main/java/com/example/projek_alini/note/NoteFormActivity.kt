@@ -9,7 +9,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
 import com.example.projek_alini.R
-import com.example.projek_alini.data.api.RetrofitClient
+import com.example.projek_alini.data.AppDatabase
+import com.example.projek_alini.data.entity.NoteEntity
 import com.example.projek_alini.databinding.ActivityNoteFormBinding
 import kotlinx.coroutines.launch
 
@@ -28,7 +29,7 @@ class NoteFormActivity : AppCompatActivity() {
         }
 
         val isEdit = intent.hasExtra("id")
-        val noteId = intent.getLongExtra("id", 0)
+        val noteId = intent.getIntExtra("id", 0)
 
         binding.toolbar.title = if (isEdit) "Edit Catatan" else "Tambah Catatan"
         binding.toolbar.setNavigationIcon(R.drawable.ic_arrow_back)
@@ -50,29 +51,16 @@ class NoteFormActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val data = mapOf("title" to title, "content" to content)
             binding.btnSaveNote.isEnabled = false
 
             lifecycleScope.launch {
-                try {
-                    val api = RetrofitClient.service
-                    val response = if (isEdit) {
-                        api.editNote(RetrofitClient.API_KEY, "eq.$noteId", data)
-                    } else {
-                        api.addNote(RetrofitClient.API_KEY, data)
-                    }
-
-                    if (response.isSuccessful) {
-                        finish()
-                    } else {
-                        Toast.makeText(this@NoteFormActivity,
-                            "Gagal: ${response.code()}", Toast.LENGTH_SHORT).show()
-                    }
-                } catch (e: Exception) {
-                    Toast.makeText(this@NoteFormActivity,
-                        "Koneksi gagal", Toast.LENGTH_SHORT).show()
+                val dao = AppDatabase.getInstance(this@NoteFormActivity).noteDao()
+                if (isEdit) {
+                    dao.update(NoteEntity(id = noteId, title = title, content = content))
+                } else {
+                    dao.insert(NoteEntity(title = title, content = content))
                 }
-                binding.btnSaveNote.isEnabled = true
+                finish()
             }
         }
     }

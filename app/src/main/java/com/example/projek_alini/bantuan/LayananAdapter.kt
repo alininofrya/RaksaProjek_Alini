@@ -1,29 +1,36 @@
 package com.example.projek_alini.bantuan
 
-import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
+import androidx.recyclerview.widget.RecyclerView
 import com.example.projek_alini.databinding.ItemLayananBinding
 
-class LayananAdapter(context: Context, private val data: List<Layanan>) :
-    ArrayAdapter<Layanan>(context, 0, data) {
+class LayananAdapter(
+    private val data: List<Layanan>,
+    private val onItemClick: (Layanan) -> Unit
+) : RecyclerView.Adapter<LayananAdapter.LayananViewHolder>() {
 
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-        val b = if (convertView == null) {
-            ItemLayananBinding.inflate(LayoutInflater.from(context), parent, false)
-        } else {
-            ItemLayananBinding.bind(convertView)
-        }
-        val item = data[position]
-        b.imgIcon.setImageResource(item.ikon)
-        b.imgIcon.backgroundTintList = ColorStateList.valueOf(Color.parseColor(item.warna))
-        b.tvNama.text = item.nama
-        b.tvKeterangan.text = item.keterangan
-        b.tvNomor.text = item.nomor
-        return b.root
+    inner class LayananViewHolder(val binding: ItemLayananBinding) :
+        RecyclerView.ViewHolder(binding.root)
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LayananViewHolder {
+        val binding = ItemLayananBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return LayananViewHolder(binding)
     }
+
+    override fun onBindViewHolder(holder: LayananViewHolder, position: Int) {
+        val item = data[position]
+        with(holder.binding) {
+            imgIcon.setImageResource(item.ikon)
+            imgIcon.backgroundTintList = ColorStateList.valueOf(Color.parseColor(item.warna))
+            tvNama.text = item.nama
+            tvKeterangan.text = item.keterangan
+            tvNomor.text = item.nomor
+            root.setOnClickListener { onItemClick(item) }
+        }
+    }
+
+    override fun getItemCount(): Int = data.size
 }

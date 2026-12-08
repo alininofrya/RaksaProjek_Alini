@@ -36,6 +36,9 @@ class RiwayatFormActivity : AppCompatActivity() {
 
         binding.btnSaveRiwayat.text = if (isEdit) "Update" else "Simpan"
 
+        // Kondisi terisi otomatis bila dibuka dari halaman Detail
+        intent.getStringExtra("kondisi")?.let { binding.etKondisi.setText(it) }
+
         if (isEdit) {
             binding.etKondisi.setText(intent.getStringExtra("kondisi"))
             binding.etTindakan.setText(intent.getStringExtra("tindakan"))

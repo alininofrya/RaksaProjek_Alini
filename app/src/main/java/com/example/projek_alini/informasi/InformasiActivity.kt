@@ -10,7 +10,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import com.example.projek_alini.R
 import com.example.projek_alini.databinding.ActivityInformasiBinding
-import com.google.android.material.tabs.TabLayoutMediator
+import com.google.android.material.tabs.TabLayout
 
 class InformasiActivity : AppCompatActivity() {
 
@@ -35,37 +35,45 @@ class InformasiActivity : AppCompatActivity() {
             setDisplayHomeAsUpEnabled(true)
         }
 
-        // 1. Inisialisasi adapter
-        val tabsAdapter = InformasiTabsAdapter(this)
-        // 2. Pasang adapter ke ViewPager2
-        binding.viewPager.adapter = tabsAdapter
-        // 3. Hubungkan TabLayout dan ViewPager2
-        TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
-            when (position) {
-                0 -> {
-                    tab.text = "Panduan"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_shield)
-                    // Badge tanpa angka (hanya titik)
-                    val badge = tab.getOrCreateBadge()
-                    badge.isVisible = true
-                }
-                1 -> {
-                    tab.text = "Kontak"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_sos)
-                    // Badge dengan angka
-                    val badge = tab.getOrCreateBadge()
-                    badge.isVisible = true
-                    badge.number = 5
-                }
-                2 -> {
-                    tab.text = "Perlengkapan"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_person)
-                    // Badge disembunyikan
-                    val badge = tab.getOrCreateBadge()
-                    badge.isVisible = false
-                }
+        // Dua tab: isi diganti lewat listener tanpa ViewPager2 (ViewPager2 dipakai di Tutorial)
+        val tabPanduan = binding.tabLayout.newTab().apply {
+            text = "Panduan"
+            icon = ContextCompat.getDrawable(this@InformasiActivity, R.drawable.ic_shield)
+            // Badge tanpa angka (hanya titik)
+            orCreateBadge.isVisible = true
+        }
+        val tabPerlengkapan = binding.tabLayout.newTab().apply {
+            text = "Perlengkapan"
+            icon = ContextCompat.getDrawable(this@InformasiActivity, R.drawable.ic_person)
+            // Badge dengan angka: jumlah perlengkapan
+            orCreateBadge.apply {
+                isVisible = true
+                number = 12
             }
-        }.attach()
+        }
+        binding.tabLayout.addTab(tabPanduan)
+        binding.tabLayout.addTab(tabPerlengkapan)
+
+        binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                tampilkan(tab.position)
+            }
+
+            override fun onTabUnselected(tab: TabLayout.Tab) {}
+            override fun onTabReselected(tab: TabLayout.Tab) {}
+        })
+
+        if (savedInstanceState == null) tampilkan(0)
+    }
+
+    private fun tampilkan(posisi: Int) {
+        val fragment = when (posisi) {
+            0 -> TabPanduanFragment()
+            else -> TabPerlengkapanFragment()
+        }
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.tab_container, fragment)
+            .commit()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

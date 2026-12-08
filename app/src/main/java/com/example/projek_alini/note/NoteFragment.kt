@@ -12,8 +12,8 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.projek_alini.data.api.RetrofitClient
-import com.example.projek_alini.data.model.Note
+import com.example.projek_alini.data.AppDatabase
+import com.example.projek_alini.data.entity.NoteEntity
 import com.example.projek_alini.databinding.FragmentNoteBinding
 import kotlinx.coroutines.launch
 
@@ -47,7 +47,7 @@ class NoteFragment : Fragment() {
         if (_binding != null) loadNotes()
     }
 
-    private fun openForm(note: Note? = null) {
+    private fun openForm(note: NoteEntity? = null) {
         val intent = Intent(requireContext(), NoteFormActivity::class.java)
         if (note != null) {
             intent.putExtra("id", note.id)
@@ -60,7 +60,7 @@ class NoteFragment : Fragment() {
     private fun loadNotes() {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                val notes = RetrofitClient.service.getNotes(RetrofitClient.API_KEY)
+                val notes = AppDatabase.getInstance(requireContext()).noteDao().getAll()
                 if (_binding == null) return@launch
                 adapter.updateNotes(notes)
                 binding.tvEmpty.isVisible = notes.isEmpty()
@@ -72,22 +72,15 @@ class NoteFragment : Fragment() {
         }
     }
 
-    private fun confirmDelete(note: Note) {
+    private fun confirmDelete(note: NoteEntity) {
         AlertDialog.Builder(requireContext())
             .setTitle("Hapus catatan")
             .setMessage("Hapus catatan '${note.title}'?")
             .setNegativeButton("Batal", null)
             .setPositiveButton("Hapus") { _, _ ->
                 viewLifecycleOwner.lifecycleScope.launch {
-                    try {
-                        val response = RetrofitClient.service.deleteNote(
-                            RetrofitClient.API_KEY, "eq.${note.id}"
-                        )
-                        if (response.isSuccessful) loadNotes()
-                        else Toast.makeText(requireContext(), "Gagal: ${response.code()}", Toast.LENGTH_SHORT).show()
-                    } catch (e: Exception) {
-                        Toast.makeText(requireContext(), "Koneksi gagal", Toast.LENGTH_SHORT).show()
-                    }
+                    AppDatabase.getInstance(requireContext()).noteDao().delete(note)
+                    if (_binding != null) loadNotes()
                 }
             }.show()
     }
