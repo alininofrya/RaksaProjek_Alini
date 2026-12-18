@@ -49,7 +49,13 @@
             android:exported="false" />
 
         <activity
-            android:name=".note.NoteFormActivity"
+            android:name=".PanduanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".kontak.KontakFormActivity"
+            android:exported="false" />
+        <activity
+            android:name=".profildarurat.ProfilDaruratFormActivity"
             android:exported="false" />
 
         <activity

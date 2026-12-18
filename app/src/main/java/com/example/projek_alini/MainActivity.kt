@@ -18,7 +18,11 @@ import com.example.projek_alini.bantuan.BantuanFragment
 import com.example.projek_alini.beranda.BerandaFragment
 import com.example.projek_alini.cari.CariFragment
 import com.example.projek_alini.databinding.ActivityMainBinding
-import com.example.projek_alini.note.NoteFragment
+import com.example.projek_alini.kontak.KontakFragment
+import com.example.projek_alini.profildarurat.ProfilDaruratFragment
+import com.example.projek_alini.data.AppDatabase
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import com.example.projek_alini.profil.ProfilFragment
 import com.example.projek_alini.riwayat.RiwayatFragment
 
@@ -85,8 +89,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
-            R.id.action_note -> {
-                replaceFragment(NoteFragment())
+            R.id.action_profil_darurat -> {
+                replaceFragment(ProfilDaruratFragment())
+                true
+            }
+            R.id.action_kontak -> {
+                replaceFragment(KontakFragment())
                 true
             }
             R.id.action_riwayat -> {
@@ -105,16 +113,23 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // SOS: pengguna memilih menghubungi layanan darurat atau salah satu kontak pribadinya
     private fun showSosDialog() {
-        AlertDialog.Builder(this)
-            .setTitle("Hubungi 112?")
-            .setMessage("Layanan darurat akan dihubungi.")
-            .setPositiveButton("Hubungi") { _, _ ->
-                Log.d("MainActivity", "SOS ke 112")
-                startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:112")))
-            }
-            .setNegativeButton("Batal", null)
-            .show()
+        lifecycleScope.launch {
+            val contacts = AppDatabase.getInstance(this@MainActivity).contactDao().getAll()
+            val pilihan = listOf("Layanan Darurat (112)") +
+                contacts.map { "${it.name} (${it.relationship})" }
+
+            AlertDialog.Builder(this@MainActivity)
+                .setTitle("SOS: siapa yang dihubungi?")
+                .setItems(pilihan.toTypedArray()) { _, which ->
+                    val nomor = if (which == 0) "112" else contacts[which - 1].phone
+                    Log.d("MainActivity", "SOS ke $nomor")
+                    startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:$nomor")))
+                }
+                .setNegativeButton("Batal", null)
+                .show()
+        }
     }
 
     fun showLogoutDialog() {

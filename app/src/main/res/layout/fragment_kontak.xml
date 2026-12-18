@@ -4,10 +4,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".note.NoteFragment">
+    tools:context=".kontak.KontakFragment">
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvNotes"
+        android:id="@+id/rvKontak"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
@@ -21,21 +21,21 @@
         android:id="@+id/tvEmpty"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Belum ada catatan"
+        android:text="Belum ada kontak darurat"
         android:textColor="@color/gray_text"
         android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@id/rvNotes"
+        app:layout_constraintBottom_toBottomOf="@id/rvKontak"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/rvNotes" />
+        app:layout_constraintTop_toTopOf="@id/rvKontak" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAddNote"
+        android:id="@+id/fabAddKontak"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:backgroundTint="@color/raksa_blue"
-        android:contentDescription="Tambah catatan"
+        android:contentDescription="Tambah kontak"
         android:src="@drawable/ic_add"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

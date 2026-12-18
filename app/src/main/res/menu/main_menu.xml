@@ -2,8 +2,12 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
-        android:id="@+id/action_note"
-        android:title="Catatan Darurat"
+        android:id="@+id/action_profil_darurat"
+        android:title="Profil Darurat"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_kontak"
+        android:title="Kontak Darurat"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_riwayat"

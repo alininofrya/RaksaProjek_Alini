@@ -19,6 +19,7 @@ class DetailActivity : AppCompatActivity() {
         val tvBadge = findViewById<TextView>(R.id.tvCategoryBadge)
         val btnBack = findViewById<Button>(R.id.btnBack)
         val btnCatat = findViewById<Button>(R.id.btnCatat)
+        val btnPanduan = findViewById<Button>(R.id.btnPanduan)
 
         val titleExtra = intent.getStringExtra("EXTRA_TITLE") ?: "Pertolongan Pertama"
         tvTitle.text = titleExtra
@@ -31,6 +32,13 @@ class DetailActivity : AppCompatActivity() {
             tvSteps.text = kondisi.daftarLangkah
                 .mapIndexed { i, langkah -> "${i + 1}. $langkah" }
                 .joinToString("\n")
+        }
+
+        // Membuka panduan langkah demi langkah
+        btnPanduan.setOnClickListener {
+            val intent = Intent(this, PanduanActivity::class.java)
+            intent.putExtra("EXTRA_TITLE", titleExtra)
+            startActivity(intent)
         }
 
         // Membuka form Riwayat dengan kondisi sudah terisi
