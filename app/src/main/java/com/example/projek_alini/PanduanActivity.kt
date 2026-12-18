@@ -67,7 +67,9 @@ class PanduanActivity : AppCompatActivity() {
         val total = kondisi.langkah
         binding.tvProgresTeks.text = "Langkah ${langkahKe + 1} dari $total"
         binding.progressPanduan.setProgress((langkahKe + 1) * 100 / total, true)
-        binding.tvLangkah.text = kondisi.daftarLangkah[langkahKe]
+        val langkah = kondisi.daftarLangkahGambar[langkahKe]
+        binding.tvLangkah.text = langkah.teks
+        binding.imgLangkah.setImageResource(langkah.gambar)
         binding.btnSebelumnya.isEnabled = langkahKe > 0
         binding.btnSelanjutnya.text = if (langkahKe == total - 1) "Selesai" else "Selanjutnya"
     }
@@ -76,9 +78,9 @@ class PanduanActivity : AppCompatActivity() {
     private fun tanyaCatat() {
         AlertDialog.Builder(this)
             .setTitle("Panduan selesai")
-            .setMessage("Catat pertolongan ${kondisi.nama} ke Riwayat?")
+            .setMessage("Simpan pertolongan ${kondisi.nama} ke Riwayat?")
             .setNegativeButton("Tidak") { _, _ -> finish() }
-            .setPositiveButton("Catat") { _, _ ->
+            .setPositiveButton("Simpan") { _, _ ->
                 val intent = Intent(this, RiwayatFormActivity::class.java)
                 intent.putExtra("kondisi", kondisi.nama)
                 startActivity(intent)

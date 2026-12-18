@@ -28,7 +28,7 @@ class PerlengkapanAdapter(
             tvNamaPerlengkapan.text = item.name
             tvHargaPerlengkapan.text = item.price
             Glide.with(holder.itemView.context)
-                .load(item.imageUrl)
+                .load(item.imageRes)
                 .into(imgPerlengkapan)
             root.setOnClickListener {
                 onItemClick(item)

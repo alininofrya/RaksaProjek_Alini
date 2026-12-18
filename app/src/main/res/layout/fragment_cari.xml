@@ -31,6 +31,13 @@
             android:text="Semua" />
 
         <com.google.android.material.chip.Chip
+            android:id="@+id/chipUmum"
+            style="@style/Widget.MaterialComponents.Chip.Filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Umum" />
+
+        <com.google.android.material.chip.Chip
             android:id="@+id/chipLuka"
             style="@style/Widget.MaterialComponents.Chip.Filter"
             android:layout_width="wrap_content"

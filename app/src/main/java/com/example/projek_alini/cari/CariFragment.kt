@@ -2,6 +2,8 @@ package com.example.projek_alini.cari
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -17,6 +19,7 @@ import com.google.android.material.chip.Chip
 class CariFragment : Fragment() {
     private var _binding: FragmentCariBinding? = null
     private val binding get() = _binding!!
+    private var kategoriAktif = "Semua"
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -27,7 +30,13 @@ class CariFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        tampilkan("Semua")
+        tampilkan()
+
+        binding.etCari.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) = tampilkan()
+        })
 
         binding.chipGroupFilter.setOnCheckedStateChangeListener { group, checkedIds ->
             val selectedChipId = checkedIds.firstOrNull()
@@ -35,13 +44,18 @@ class CariFragment : Fragment() {
                 val chip = group.findViewById<Chip>(selectedChipId)
                 Toast.makeText(requireContext(), "Filter: ${chip.text}", Toast.LENGTH_SHORT).show()
                 Log.d("CariFragment", "Filter: ${chip.text}")
-                tampilkan(chip.text.toString())
+                kategoriAktif = chip.text.toString()
+                tampilkan()
             }
         }
     }
 
-    private fun tampilkan(kategori: String) {
-        val data = KondisiData.list.filter { kategori == "Semua" || it.kategori == kategori }
+    private fun tampilkan() {
+        val kata = binding.etCari.text.toString().trim()
+        val data = KondisiData.list.filter {
+            (kategoriAktif == "Semua" || it.kategori == kategoriAktif) &&
+                it.nama.contains(kata, ignoreCase = true)
+        }
         binding.lvKondisi.adapter = KondisiAdapter(requireContext(), data)
         binding.lvKondisi.setOnItemClickListener { _, _, position, _ ->
             val intent = Intent(requireContext(), DetailActivity::class.java)

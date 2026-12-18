@@ -8,7 +8,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.projek_alini.DetailActivity
+import com.example.projek_alini.KondisiData
 import com.example.projek_alini.databinding.FragmentBerandaBinding
+import com.example.projek_alini.databinding.ItemKondisiKartuBinding
 import com.example.projek_alini.informasi.InformasiActivity
 import com.google.android.material.snackbar.Snackbar
 
@@ -32,23 +34,21 @@ class BerandaFragment : Fragment() {
             startActivity(intent)
         }
 
-        val menu = mapOf(
-            binding.btnPingsan to "Pingsan",
-            binding.btnLuka to "Luka / Pendarahan",
-            binding.btnBakar to "Luka Bakar",
-            binding.btnTersedak to "Tersedak",
-            binding.btnKeseleo to "Keseleo",
-            binding.btnKecelakaan to "Kecelakaan Ringan"
-        )
-
-        menu.forEach { (tombol, nama) ->
-            tombol.setOnClickListener {
-                Log.d("BerandaFragment", "Klik $nama")
-                Snackbar.make(binding.root, "Membuka: $nama", Snackbar.LENGTH_SHORT).show()
+        // Kartu dibuat dari data, sehingga semua kondisi di KondisiData tampil
+        val grid = binding.gridKondisi
+        KondisiData.list.forEachIndexed { index, kondisi ->
+            val kartu = ItemKondisiKartuBinding.inflate(layoutInflater, grid, false)
+            kartu.tvNamaKondisi.text = kondisi.nama
+            kartu.imgKondisi.setImageResource(kondisi.ikon)
+            kartu.root.setOnClickListener {
+                Log.d("BerandaFragment", "Klik ${kondisi.nama}")
+                Snackbar.make(binding.root, "Membuka: ${kondisi.nama}", Snackbar.LENGTH_SHORT).show()
                 val intent = Intent(requireContext(), DetailActivity::class.java)
-                intent.putExtra("EXTRA_TITLE", nama)
+                intent.putExtra("EXTRA_TITLE", kondisi.nama)
                 startActivity(intent)
             }
+            // Disisipkan sebelum kartu Pusat Informasi yang selalu berada di paling bawah
+            grid.addView(kartu.root, index)
         }
     }
 

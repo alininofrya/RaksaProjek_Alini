@@ -10,8 +10,10 @@
         android:id="@+id/imgPerlengkapan"
         android:layout_width="0dp"
         android:layout_height="140dp"
-        android:contentDescription="Gambar perlengkapan"
-        android:scaleType="centerCrop"
+        android:contentDescription="Ikon perlengkapan"
+        android:background="@drawable/bg_rounded_container"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
