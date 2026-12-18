@@ -17,7 +17,7 @@ class KondisiAdapter(context: Context, private val data: List<Kondisi>) :
             ItemKondisiListBinding.bind(convertView)
         }
         val k = data[position]
-        b.tvInisial.text = k.nama.first().toString()
+        b.imgKondisiList.setImageResource(k.ikon)
         b.tvNama.text = k.nama
         b.tvInfo.text = "${k.langkah} langkah · ${k.kategori}"
         return b.root

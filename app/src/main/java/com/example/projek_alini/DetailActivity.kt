@@ -3,6 +3,7 @@ package com.example.projek_alini
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.projek_alini.riwayat.RiwayatFormActivity
@@ -27,6 +28,7 @@ class DetailActivity : AppCompatActivity() {
         // Data diambil dari satu sumber yang sama dengan Beranda dan Cari
         val kondisi = KondisiData.cari(titleExtra)
         if (kondisi != null) {
+            findViewById<ImageView>(R.id.imgDetailHeader).setImageResource(kondisi.ikon)
             tvBadge.text = kondisi.kategori
             tvDesc.text = kondisi.deskripsi
             tvSteps.text = kondisi.daftarLangkah

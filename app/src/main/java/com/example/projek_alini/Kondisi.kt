@@ -21,22 +21,23 @@ data class Kondisi(
 }
 
 object KondisiData {
+    // Ilustrasi utama tiap kondisi (dipakai di Beranda, Cari, dan Detail)
     val ikon = mapOf(
-        "Pingsan" to R.drawable.pg_baringkan,
-        "Luka / Pendarahan" to R.drawable.pg_tekan_luka,
-        "Luka Bakar" to R.drawable.pg_air_mengalir,
-        "Tersedak" to R.drawable.pg_heimlich,
-        "Keseleo" to R.drawable.pg_istirahat,
-        "Kecelakaan Ringan" to R.drawable.pg_cek_sadar,
-        "Mimisan" to R.drawable.pg_jepit_hidung,
-        "Patah Tulang" to R.drawable.pg_bidai,
-        "Sengatan Lebah" to R.drawable.pg_sengat,
-        "Tenggelam" to R.drawable.pg_pelampung,
-        "Kejang" to R.drawable.pg_alas_kepala,
-        "Sengatan Panas" to R.drawable.pg_teduh,
-        "Gigitan Ular" to R.drawable.pg_ular,
-        "Nyeri Dada" to R.drawable.pg_duduk,
-        "Benda Asing di Mata" to R.drawable.pg_bilas_mata
+        "Pingsan" to R.drawable.kondisi_pingsan,
+        "Luka / Pendarahan" to R.drawable.kondisi_luka_pendarahan,
+        "Luka Bakar" to R.drawable.kondisi_luka_bakar,
+        "Tersedak" to R.drawable.kondisi_tersedak,
+        "Keseleo" to R.drawable.kondisi_keseleo,
+        "Kecelakaan Ringan" to R.drawable.kondisi_kecelakaan_ringan,
+        "Mimisan" to R.drawable.kondisi_mimisan,
+        "Patah Tulang" to R.drawable.kondisi_patah_tulang,
+        "Sengatan Lebah" to R.drawable.kondisi_sengatan_lebah,
+        "Tenggelam" to R.drawable.kondisi_tenggelam,
+        "Kejang" to R.drawable.kondisi_kejang,
+        "Sengatan Panas" to R.drawable.kondisi_sengatan_panas,
+        "Gigitan Ular" to R.drawable.kondisi_gigitan_ular,
+        "Nyeri Dada" to R.drawable.kondisi_nyeri_dada,
+        "Benda Asing di Mata" to R.drawable.kondisi_benda_asing_di_mata
     )
 
     val list = listOf(
@@ -45,10 +46,10 @@ object KondisiData {
             "Pingsan terjadi akibat penurunan aliran darah sementara ke otak. Penanganan yang cepat dan tepat membantu mengembalikan kesadaran serta mencegah cedera akibat jatuh.",
             "Hubungi 119 bila korban tidak sadar lebih dari 1 menit, napas tidak normal, atau pingsan disertai nyeri dada.",
             listOf(
-                Langkah("Baringkan korban di tempat yang aman dan teduh.", R.drawable.pg_baringkan),
-                Langkah("Longgarkan pakaian yang ketat (kerah baju, ikat pinggang).", R.drawable.pg_longgarkan),
-                Langkah("Tinggikan kaki korban sekitar 20-30 cm di atas posisi jantung.", R.drawable.pg_kaki_tinggi),
-                Langkah("Beri udara segar. Jika tidak sadar lebih dari 1 menit, hubungi 119.", R.drawable.pg_telepon)
+                Langkah("Baringkan korban di tempat yang aman dan teduh.", R.drawable.panduan_pingsan_1),
+                Langkah("Longgarkan pakaian yang ketat (kerah baju, ikat pinggang).", R.drawable.panduan_pingsan_2),
+                Langkah("Tinggikan kaki korban sekitar 20-30 cm di atas posisi jantung.", R.drawable.panduan_pingsan_3),
+                Langkah("Beri udara segar. Jika tidak sadar lebih dari 1 menit, hubungi 119.", R.drawable.panduan_pingsan_4)
             )
         ),
         Kondisi(
@@ -56,11 +57,11 @@ object KondisiData {
             "Luka terbuka dengan pendarahan perlu segera dihentikan untuk mencegah kehilangan darah dan infeksi.",
             "Segera ke IGD bila pendarahan tidak berhenti setelah 10 menit penekanan atau luka sangat dalam.",
             listOf(
-                Langkah("Cuci tangan atau pakai sarung tangan sebelum menyentuh luka.", R.drawable.pg_sarung_tangan),
-                Langkah("Tekan luka dengan kain bersih atau kasa selama 10 menit.", R.drawable.pg_tekan_luka),
-                Langkah("Bila darah merembes, tambahkan kain di atasnya tanpa melepas kain pertama.", R.drawable.pg_tekan_luka),
-                Langkah("Setelah darah berhenti, bersihkan dengan air mengalir lalu tutup dengan perban.", R.drawable.pg_perban),
-                Langkah("Pendarahan tidak berhenti atau luka dalam: segera ke IGD.", R.drawable.pg_rumah_sakit)
+                Langkah("Cuci tangan atau pakai sarung tangan sebelum menyentuh luka.", R.drawable.panduan_luka_pendarahan_1),
+                Langkah("Tekan luka dengan kain bersih atau kasa selama 10 menit.", R.drawable.panduan_luka_pendarahan_2),
+                Langkah("Bila darah merembes, tambahkan kain di atasnya tanpa melepas kain pertama.", R.drawable.panduan_luka_pendarahan_3),
+                Langkah("Setelah darah berhenti, bersihkan dengan air mengalir lalu tutup dengan perban.", R.drawable.panduan_luka_pendarahan_4),
+                Langkah("Pendarahan tidak berhenti atau luka dalam: segera ke IGD.", R.drawable.panduan_luka_pendarahan_5)
             )
         ),
         Kondisi(
@@ -68,10 +69,10 @@ object KondisiData {
             "Luka bakar ringan (derajat satu) dapat ditangani mandiri sebelum mendapat bantuan medis. Tindakan cepat meredakan nyeri dan mencegah infeksi.",
             "Segera ke IGD bila luka bakar luas, melepuh besar, mengenai wajah atau sendi, atau akibat listrik atau bahan kimia.",
             listOf(
-                Langkah("Siram dengan air mengalir yang sejuk selama 10-15 menit.", R.drawable.pg_air_mengalir),
-                Langkah("Jangan memakai es batu, pasta gigi, atau mentega.", R.drawable.pg_larang),
-                Langkah("Oleskan pelembap atau lidah buaya bila ada.", R.drawable.pf_antiseptik),
-                Langkah("Tutup dengan kain bersih atau perban steril.", R.drawable.pg_perban)
+                Langkah("Siram dengan air mengalir yang sejuk selama 10-15 menit.", R.drawable.panduan_luka_bakar_1),
+                Langkah("Jangan memakai es batu, pasta gigi, atau mentega.", R.drawable.panduan_luka_bakar_2),
+                Langkah("Oleskan pelembap atau lidah buaya bila ada.", R.drawable.panduan_luka_bakar_3),
+                Langkah("Tutup dengan kain bersih atau perban steril.", R.drawable.panduan_luka_bakar_4)
             )
         ),
         Kondisi(
@@ -79,10 +80,10 @@ object KondisiData {
             "Tersedak terjadi saat benda asing menyumbat saluran napas. Korban yang tidak dapat bicara atau batuk membutuhkan pertolongan segera.",
             "Hubungi 119 bila korban tidak dapat bernapas, wajah membiru, atau tidak sadar.",
             listOf(
-                Langkah("Tanyakan apakah korban bisa batuk atau bicara. Jika bisa, minta ia terus batuk.", R.drawable.pg_cek_napas),
-                Langkah("Jika tidak bisa, berdiri di belakang korban, lalu beri 5 tepukan keras di punggung di antara tulang belikat.", R.drawable.pg_tepuk_punggung),
-                Langkah("Bila belum keluar, lakukan 5 hentakan perut (Heimlich) dengan tangan di atas pusar.", R.drawable.pg_heimlich),
-                Langkah("Ulangi bergantian dan hubungi 119 bila korban tidak sadar.", R.drawable.pg_telepon)
+                Langkah("Tanyakan apakah korban bisa batuk atau bicara. Jika bisa, minta ia terus batuk.", R.drawable.panduan_tersedak_1),
+                Langkah("Jika tidak bisa, berdiri di belakang korban, lalu beri 5 tepukan keras di punggung di antara tulang belikat.", R.drawable.panduan_tersedak_2),
+                Langkah("Bila belum keluar, lakukan 5 hentakan perut (Heimlich) dengan tangan di atas pusar.", R.drawable.panduan_tersedak_3),
+                Langkah("Ulangi bergantian dan hubungi 119 bila korban tidak sadar.", R.drawable.panduan_tersedak_4)
             )
         ),
         Kondisi(
@@ -90,10 +91,10 @@ object KondisiData {
             "Keseleo adalah cedera pada ligamen sendi akibat terpuntir atau terkilir. Penanganan awal mengikuti prinsip RICE.",
             "Periksakan ke dokter bila sendi tidak bisa digerakkan, berubah bentuk, atau nyeri hebat.",
             listOf(
-                Langkah("Istirahatkan sendi yang cedera dan hentikan aktivitas.", R.drawable.pg_istirahat),
-                Langkah("Kompres dingin selama 15-20 menit, ulangi tiap beberapa jam.", R.drawable.pg_kompres_es),
-                Langkah("Balut dengan perban elastis, jangan terlalu kencang.", R.drawable.pg_perban),
-                Langkah("Tinggikan bagian yang cedera di atas jantung bila memungkinkan.", R.drawable.pg_tinggikan)
+                Langkah("Istirahatkan sendi yang cedera dan hentikan aktivitas.", R.drawable.panduan_keseleo_1),
+                Langkah("Kompres dingin selama 15-20 menit, ulangi tiap beberapa jam.", R.drawable.panduan_keseleo_2),
+                Langkah("Balut dengan perban elastis, jangan terlalu kencang.", R.drawable.panduan_keseleo_3),
+                Langkah("Tinggikan bagian yang cedera di atas jantung bila memungkinkan.", R.drawable.panduan_keseleo_4)
             )
         ),
         Kondisi(
@@ -101,11 +102,11 @@ object KondisiData {
             "Kecelakaan ringan seperti jatuh atau tabrakan kecil dapat menimbulkan lecet dan memar. Pastikan lokasi aman sebelum menolong.",
             "Hubungi 119 bila korban tidak sadar, muntah berulang, atau mengalami nyeri hebat.",
             listOf(
-                Langkah("Pastikan lokasi aman bagi Anda dan korban.", R.drawable.pg_aman),
-                Langkah("Periksa kesadaran dan napas korban.", R.drawable.pg_cek_sadar),
-                Langkah("Bersihkan lecet dengan air mengalir lalu beri antiseptik.", R.drawable.pg_air_mengalir),
-                Langkah("Kompres dingin pada memar dan tutup lecet dengan plester atau kasa.", R.drawable.pg_kompres_es),
-                Langkah("Jika korban pusing, muntah, atau nyeri hebat, hubungi 119.", R.drawable.pg_telepon)
+                Langkah("Pastikan lokasi aman bagi Anda dan korban.", R.drawable.panduan_kecelakaan_ringan_1),
+                Langkah("Periksa kesadaran dan napas korban.", R.drawable.panduan_kecelakaan_ringan_2),
+                Langkah("Bersihkan lecet dengan air mengalir lalu beri antiseptik.", R.drawable.panduan_kecelakaan_ringan_3),
+                Langkah("Kompres dingin pada memar dan tutup lecet dengan plester atau kasa.", R.drawable.panduan_kecelakaan_ringan_4),
+                Langkah("Jika korban pusing, muntah, atau nyeri hebat, hubungi 119.", R.drawable.panduan_kecelakaan_ringan_5)
             )
         ),
         Kondisi(
@@ -113,10 +114,10 @@ object KondisiData {
             "Mimisan umumnya berasal dari pembuluh darah kecil di bagian depan hidung dan biasanya berhenti dengan penekanan.",
             "Ke IGD bila mimisan tidak berhenti setelah 20 menit atau terjadi setelah benturan keras di kepala.",
             listOf(
-                Langkah("Dudukkan korban dan condongkan badan ke depan. Jangan menengadahkan kepala.", R.drawable.pg_duduk),
-                Langkah("Jepit bagian lunak hidung selama 10 menit tanpa dilepas, bernapas lewat mulut.", R.drawable.pg_jepit_hidung),
-                Langkah("Kompres dingin pada batang hidung atau pipi.", R.drawable.pg_kompres_es),
-                Langkah("Bila tidak berhenti setelah 20 menit, bawa ke IGD.", R.drawable.pg_rumah_sakit)
+                Langkah("Dudukkan korban dan condongkan badan ke depan. Jangan menengadahkan kepala.", R.drawable.panduan_mimisan_1),
+                Langkah("Jepit bagian lunak hidung selama 10 menit tanpa dilepas, bernapas lewat mulut.", R.drawable.panduan_mimisan_2),
+                Langkah("Kompres dingin pada batang hidung atau pipi.", R.drawable.panduan_mimisan_3),
+                Langkah("Bila tidak berhenti setelah 20 menit, bawa ke IGD.", R.drawable.panduan_mimisan_4)
             )
         ),
         Kondisi(
@@ -124,11 +125,11 @@ object KondisiData {
             "Patah tulang ditandai nyeri hebat, bengkak, dan bagian tubuh yang sulit digerakkan atau berubah bentuk. Tujuan pertolongan awal adalah mencegah gerakan.",
             "Hubungi 119 bila tulang menonjol keluar, cedera di leher, punggung, atau kepala, atau korban pucat dan lemas.",
             listOf(
-                Langkah("Jangan menggerakkan atau meluruskan paksa bagian yang cedera.", R.drawable.pg_larang),
-                Langkah("Bila berdarah, tekan dengan kain bersih di sekitar luka, bukan pada tulang yang menonjol.", R.drawable.pg_tekan_luka),
-                Langkah("Pasang bidai (papan atau kayu) yang melewati sendi di atas dan di bawah patahan, lalu ikat longgar.", R.drawable.pg_bidai),
-                Langkah("Kompres dingin yang dibungkus kain di sekitar cedera.", R.drawable.pg_kompres_es),
-                Langkah("Hubungi 119 atau bawa korban ke IGD.", R.drawable.pg_telepon)
+                Langkah("Jangan menggerakkan atau meluruskan paksa bagian yang cedera.", R.drawable.panduan_patah_tulang_1),
+                Langkah("Bila berdarah, tekan dengan kain bersih di sekitar luka, bukan pada tulang yang menonjol.", R.drawable.panduan_patah_tulang_2),
+                Langkah("Pasang bidai (papan atau kayu) yang melewati sendi di atas dan di bawah patahan, lalu ikat longgar.", R.drawable.panduan_patah_tulang_3),
+                Langkah("Kompres dingin yang dibungkus kain di sekitar cedera.", R.drawable.panduan_patah_tulang_4),
+                Langkah("Hubungi 119 atau bawa korban ke IGD.", R.drawable.panduan_patah_tulang_5)
             )
         ),
         Kondisi(

@@ -70,6 +70,7 @@ class PanduanActivity : AppCompatActivity() {
         val langkah = kondisi.daftarLangkahGambar[langkahKe]
         binding.tvLangkah.text = langkah.teks
         binding.imgLangkah.setImageResource(langkah.gambar)
+        binding.scrollPanduan.scrollTo(0, 0)
         binding.btnSebelumnya.isEnabled = langkahKe > 0
         binding.btnSelanjutnya.text = if (langkahKe == total - 1) "Selesai" else "Selanjutnya"
     }

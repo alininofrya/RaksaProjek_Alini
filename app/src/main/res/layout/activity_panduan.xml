@@ -48,14 +48,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvProgresTeks" />
 
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardLangkah"
+    <ScrollView
+        android:id="@+id/scrollPanduan"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        app:cardBackgroundColor="@color/white"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="3dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintBottom_toTopOf="@id/btnSebelumnya"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/progressPanduan">
@@ -65,11 +63,26 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardLangkah"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="3dp"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
             <ImageView
                 android:id="@+id/imgLangkah"
                 android:layout_width="match_parent"
-                android:layout_height="180dp"
-                android:layout_marginTop="16dp"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
                 android:contentDescription="Gambar langkah pertolongan"
                 android:scaleType="fitCenter" />
 
@@ -86,16 +99,15 @@
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardPeringatan"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
         app:cardBackgroundColor="#FDECEE"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardLangkah">
+        >
 
         <TextView
             android:id="@+id/tvPeringatan"
@@ -106,31 +118,36 @@
             android:textSize="14sp" />
     </com.google.android.material.card.MaterialCardView>
 
+        </LinearLayout>
+    </ScrollView>
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSebelumnya"
         style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="12dp"
         android:layout_marginEnd="8dp"
         android:text="Sebelumnya"
         android:textColor="@color/raksa_blue"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/btnSelanjutnya"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardPeringatan" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSelanjutnya"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
         android:backgroundTint="@color/raksa_blue"
         android:text="Selanjutnya"
         android:textColor="@android:color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@id/btnSebelumnya"
-        app:layout_constraintTop_toBottomOf="@id/cardPeringatan" />
+        app:layout_constraintStart_toEndOf="@id/btnSebelumnya" />
 </androidx.constraintlayout.widget.ConstraintLayout>
