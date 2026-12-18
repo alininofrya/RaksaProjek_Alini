@@ -35,7 +35,7 @@ class InformasiActivity : AppCompatActivity() {
             setDisplayHomeAsUpEnabled(true)
         }
 
-        // Dua tab: isi diganti lewat listener tanpa ViewPager2 (ViewPager2 dipakai di Tutorial)
+        // Tiga tab: isi diganti lewat listener tanpa ViewPager2 (ViewPager2 dipakai di Tutorial)
         val tabPanduan = binding.tabLayout.newTab().apply {
             text = "Panduan"
             icon = ContextCompat.getDrawable(this@InformasiActivity, R.drawable.ic_shield)
@@ -51,8 +51,13 @@ class InformasiActivity : AppCompatActivity() {
                 number = 12
             }
         }
+        val tabChecklist = binding.tabLayout.newTab().apply {
+            text = "Checklist"
+            icon = ContextCompat.getDrawable(this@InformasiActivity, R.drawable.ic_plus)
+        }
         binding.tabLayout.addTab(tabPanduan)
         binding.tabLayout.addTab(tabPerlengkapan)
+        binding.tabLayout.addTab(tabChecklist)
 
         binding.tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
@@ -69,7 +74,8 @@ class InformasiActivity : AppCompatActivity() {
     private fun tampilkan(posisi: Int) {
         val fragment = when (posisi) {
             0 -> TabPanduanFragment()
-            else -> TabPerlengkapanFragment()
+            1 -> TabPerlengkapanFragment()
+            else -> TabChecklistFragment()
         }
         supportFragmentManager.beginTransaction()
             .replace(R.id.tab_container, fragment)

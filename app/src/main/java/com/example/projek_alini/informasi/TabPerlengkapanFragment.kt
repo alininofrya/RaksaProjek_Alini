@@ -15,20 +15,6 @@ class TabPerlengkapanFragment : Fragment() {
     private var _binding: FragmentTabPerlengkapanBinding? = null
     private val binding get() = _binding!!
 
-    private val perlengkapanList = listOf(
-        PerlengkapanModel("Perban Elastis", "Rp 15.000", R.drawable.pf_perban),
-        PerlengkapanModel("Kasa Steril", "Rp 8.000", R.drawable.pf_kasa),
-        PerlengkapanModel("Plester Luka", "Rp 10.000", R.drawable.pf_plester),
-        PerlengkapanModel("Cairan Antiseptik", "Rp 20.000", R.drawable.pf_antiseptik),
-        PerlengkapanModel("Alkohol 70%", "Rp 12.000", R.drawable.pf_alkohol),
-        PerlengkapanModel("Gunting Medis", "Rp 25.000", R.drawable.pf_gunting),
-        PerlengkapanModel("Pinset", "Rp 18.000", R.drawable.pf_pinset),
-        PerlengkapanModel("Sarung Tangan Medis", "Rp 30.000", R.drawable.pf_sarung),
-        PerlengkapanModel("Masker Medis", "Rp 22.000", R.drawable.pf_masker),
-        PerlengkapanModel("Termometer Digital", "Rp 45.000", R.drawable.pf_termometer),
-        PerlengkapanModel("Kompres Dingin Instan", "Rp 17.000", R.drawable.pf_kompres),
-        PerlengkapanModel("Kotak P3K Lengkap", "Rp 85.000", R.drawable.pf_kotak)
-    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -40,7 +26,7 @@ class TabPerlengkapanFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val perlengkapanAdapter = PerlengkapanAdapter(perlengkapanList) { selectedItem ->
+        val perlengkapanAdapter = PerlengkapanAdapter(PerlengkapanData.list) { selectedItem ->
             Toast.makeText(
                 requireContext(),
                 "Anda memilih ${selectedItem.name}",
