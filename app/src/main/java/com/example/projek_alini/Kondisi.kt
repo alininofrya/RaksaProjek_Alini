@@ -207,10 +207,10 @@ object KondisiData {
             "Debu, pasir, atau serpihan di mata menimbulkan perih dan air mata berlebih. Sebagian besar dapat keluar dengan dibilas.",
             "Ke IGD bila benda menancap, nyeri hebat, penglihatan terganggu, atau benda tidak hilang setelah dibilas.",
             listOf(
-                Langkah("Jangan menggosok mata.", R.drawable.pg_larang),
-                Langkah("Bilas mata dengan air bersih mengalir selama 10-15 menit.", R.drawable.pg_bilas_mata),
-                Langkah("Bila benda menancap, jangan dicabut. Tutup mata dengan longgar tanpa menekan.", R.drawable.pg_perban),
-                Langkah("Bila tidak hilang atau mata tetap nyeri, bawa ke IGD.", R.drawable.pg_rumah_sakit)
+                Langkah("Jangan menggosok mata.", R.drawable.panduan_benda_asing_di_mata_1),
+                Langkah("Bilas mata dengan air bersih mengalir selama 10-15 menit.", R.drawable.panduan_benda_asing_di_mata_2),
+                Langkah("Bila benda menancap, jangan dicabut. Tutup mata dengan longgar tanpa menekan.", R.drawable.panduan_benda_asing_di_mata_3),
+                Langkah("Bila tidak hilang atau mata tetap nyeri, bawa ke IGD.", R.drawable.panduan_benda_asing_di_mata_4)
             )
         )
     )
