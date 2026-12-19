@@ -137,11 +137,11 @@ object KondisiData {
             "Sengatan lebah biasanya hanya menimbulkan nyeri dan bengkak lokal, namun dapat memicu reaksi alergi berat pada sebagian orang.",
             "Hubungi 119 bila muncul sesak napas, bengkak di wajah, bibir, atau lidah, pusing, atau gatal di seluruh tubuh.",
             listOf(
-                Langkah("Pindahkan korban menjauh dari lebah ke tempat yang aman.", R.drawable.pg_aman),
-                Langkah("Lepaskan sengat dengan menggores menyamping memakai tepi kartu. Jangan dijepit.", R.drawable.pg_sengat),
-                Langkah("Cuci area sengatan dengan sabun dan air mengalir.", R.drawable.pg_air_mengalir),
-                Langkah("Kompres dingin untuk mengurangi bengkak dan nyeri.", R.drawable.pg_kompres_es),
-                Langkah("Pantau 30 menit. Bila muncul tanda alergi berat, hubungi 119.", R.drawable.pg_telepon)
+                Langkah("Pindahkan korban menjauh dari lebah ke tempat yang aman.", R.drawable.panduan_sengatan_lebah_1),
+                Langkah("Lepaskan sengat dengan menggores menyamping memakai tepi kartu. Jangan dijepit.", R.drawable.panduan_sengatan_lebah_2),
+                Langkah("Cuci area sengatan dengan sabun dan air mengalir.", R.drawable.panduan_sengatan_lebah_3),
+                Langkah("Kompres dingin untuk mengurangi bengkak dan nyeri.", R.drawable.panduan_sengatan_lebah_4),
+                Langkah("Pantau 30 menit. Bila muncul tanda alergi berat, hubungi 119.", R.drawable.panduan_sengatan_lebah_5)
             )
         ),
         Kondisi(
@@ -149,11 +149,11 @@ object KondisiData {
             "Korban tenggelam kekurangan oksigen sehingga penanganan harus cepat. Keselamatan penolong tetap yang utama.",
             "Semua korban tenggelam perlu diperiksa tenaga medis, walaupun tampak sudah pulih.",
             listOf(
-                Langkah("Jangan terjun bila tidak terlatih. Lemparkan pelampung, tali, atau benda terapung.", R.drawable.pg_pelampung),
-                Langkah("Setelah korban di darat, minta bantuan dan hubungi 119.", R.drawable.pg_telepon),
-                Langkah("Periksa kesadaran dan napas korban.", R.drawable.pg_cek_napas),
-                Langkah("Bila tidak bernapas, mulai CPR: tekan tengah dada 100-120 kali per menit hingga bantuan datang.", R.drawable.pg_cpr),
-                Langkah("Bila bernapas tetapi tidak sadar, miringkan korban dan selimuti agar hangat.", R.drawable.pg_miring)
+                Langkah("Jangan terjun bila tidak terlatih. Lemparkan pelampung, tali, atau benda terapung.", R.drawable.panduan_tenggelam_1),
+                Langkah("Setelah korban di darat, minta bantuan dan hubungi 119.", R.drawable.panduan_tenggelam_2),
+                Langkah("Periksa kesadaran dan napas korban.", R.drawable.panduan_tenggelam_3),
+                Langkah("Bila tidak bernapas, mulai CPR: tekan tengah dada 100-120 kali per menit hingga bantuan datang.", R.drawable.panduan_tenggelam_4),
+                Langkah("Bila bernapas tetapi tidak sadar, miringkan korban dan selimuti agar hangat.", R.drawable.panduan_tenggelam_5)
             )
         ),
         Kondisi(
@@ -161,23 +161,22 @@ object KondisiData {
             "Kejang adalah gerakan tubuh tidak terkendali akibat gangguan aktivitas listrik otak. Sebagian besar kejang berhenti sendiri dalam beberapa menit.",
             "Hubungi 119 bila kejang lebih dari 5 menit, berulang, korban tidak sadar kembali, sedang hamil, atau terluka.",
             listOf(
-                Langkah("Tetap tenang dan catat waktu mulai kejang.", R.drawable.pg_waktu),
-                Langkah("Singkirkan benda berbahaya di sekitar korban.", R.drawable.pg_singkirkan),
-                Langkah("Alasi kepala dengan bantal atau kain lembut, longgarkan pakaian di leher.", R.drawable.pg_alas_kepala),
-                Langkah("Jangan menahan gerakan dan jangan memasukkan apa pun ke dalam mulut korban.", R.drawable.pg_larang),
-                Langkah("Setelah kejang berhenti, miringkan korban dan temani sampai sadar penuh.", R.drawable.pg_miring)
+                Langkah("Tetap tenang dan catat waktu mulai kejang.", R.drawable.panduan_kejang_1),
+                Langkah("Singkirkan benda berbahaya di sekitar korban.", R.drawable.panduan_kejang_2),
+                Langkah("Alasi kepala dengan bantal atau kain lembut, longgarkan pakaian di leher.", R.drawable.panduan_kejang_3),
+                Langkah("Jangan menahan gerakan dan jangan memasukkan apa pun ke dalam mulut korban.", R.drawable.panduan_kejang_4),
+                Langkah("Setelah kejang berhenti, miringkan korban dan temani sampai sadar penuh.", R.drawable.panduan_kejang_5)
             )
         ),
         Kondisi(
             "Sengatan Panas", "Panas",
             "Sengatan panas adalah suhu tubuh yang naik sangat tinggi akibat paparan panas dan merupakan keadaan darurat yang dapat mengancam nyawa.",
-            "Hubungi 119 segera bila korban bingung, pingsan, kejang, atau kulit panas dan kering.",
+            "Sengatan panas adalah keadaan darurat, hubungi 119 segera. Waspada bila korban bingung, pingsan, kejang, atau kulit panas dan kering.",
             listOf(
-                Langkah("Hubungi 119 segera.", R.drawable.pg_telepon),
-                Langkah("Pindahkan korban ke tempat teduh dan sejuk.", R.drawable.pg_teduh),
-                Langkah("Longgarkan atau lepas pakaian yang berlebihan.", R.drawable.pg_longgarkan),
-                Langkah("Dinginkan tubuh dengan kompres dingin di leher, ketiak, dan selangkangan.", R.drawable.pg_kompres_es),
-                Langkah("Bila korban sadar penuh, beri minum air putih sedikit demi sedikit.", R.drawable.pg_minum)
+                Langkah("Pindahkan korban ke tempat teduh dan sejuk.", R.drawable.panduan_sengatan_panas_1),
+                Langkah("Longgarkan atau lepas pakaian yang berlebihan.", R.drawable.panduan_sengatan_panas_2),
+                Langkah("Dinginkan tubuh dengan kompres dingin di leher, ketiak, dan selangkangan.", R.drawable.panduan_sengatan_panas_3),
+                Langkah("Bila korban sadar penuh, beri minum air putih sedikit demi sedikit.", R.drawable.panduan_sengatan_panas_4)
             )
         ),
         Kondisi(
@@ -185,23 +184,22 @@ object KondisiData {
             "Gigitan ular dapat memasukkan bisa ke dalam tubuh. Tujuan pertolongan awal adalah memperlambat penyebaran bisa dan segera mendapat perawatan medis.",
             "Segera ke IGD walaupun gigitan tampak kecil. Jangan menunggu gejala muncul.",
             listOf(
-                Langkah("Jauhkan korban dari ular, tenangkan, dan minta ia tidak banyak bergerak.", R.drawable.pg_istirahat),
-                Langkah("Lepas cincin, jam, atau pakaian ketat di dekat gigitan sebelum bengkak.", R.drawable.pg_cincin),
-                Langkah("Imobilisasi anggota tubuh yang tergigit dengan bidai dan posisikan tidak lebih tinggi dari jantung.", R.drawable.pg_bidai),
-                Langkah("Jangan menyayat luka, menghisap bisa, atau mengikat terlalu kencang.", R.drawable.pg_larang),
-                Langkah("Segera bawa ke rumah sakit atau hubungi 119.", R.drawable.pg_rumah_sakit)
+                Langkah("Jauhkan korban dari ular, tenangkan, dan minta ia tidak banyak bergerak.", R.drawable.panduan_gigitan_ular_1),
+                Langkah("Lepas cincin, jam, atau pakaian ketat di dekat gigitan sebelum bengkak.", R.drawable.panduan_gigitan_ular_2),
+                Langkah("Imobilisasi anggota tubuh yang tergigit dengan bidai dan posisikan tidak lebih tinggi dari jantung.", R.drawable.panduan_gigitan_ular_3),
+                Langkah("Jangan menyayat luka, menghisap bisa, atau mengikat terlalu kencang.", R.drawable.panduan_gigitan_ular_4),
+                Langkah("Segera bawa ke rumah sakit atau hubungi 119.", R.drawable.panduan_gigitan_ular_5)
             )
         ),
         Kondisi(
             "Nyeri Dada", "Umum",
             "Nyeri dada seperti tertekan atau terasa berat dapat menjadi tanda serangan jantung dan harus ditangani sebagai keadaan darurat.",
-            "Jangan biarkan korban berjalan atau mengemudi sendiri ke rumah sakit.",
+            "Hubungi 119 segera. Jangan biarkan korban berjalan atau mengemudi sendiri ke rumah sakit.",
             listOf(
-                Langkah("Hubungi 119 segera.", R.drawable.pg_telepon),
-                Langkah("Dudukkan korban dalam posisi bersandar yang nyaman dan tenangkan.", R.drawable.pg_duduk),
-                Langkah("Longgarkan pakaian yang ketat.", R.drawable.pg_longgarkan),
-                Langkah("Bila tidak alergi, korban dapat mengunyah 1 tablet aspirin sesuai arahan petugas 119.", R.drawable.pg_pil),
-                Langkah("Bila korban tidak sadar dan tidak bernapas, mulai CPR dengan menekan tengah dada.", R.drawable.pg_cpr)
+                Langkah("Dudukkan korban dalam posisi bersandar yang nyaman dan tenangkan.", R.drawable.panduan_nyeri_dada_1),
+                Langkah("Longgarkan pakaian yang ketat.", R.drawable.panduan_nyeri_dada_2),
+                Langkah("Bila tidak alergi, korban dapat mengunyah 1 tablet aspirin sesuai arahan petugas 119.", R.drawable.panduan_nyeri_dada_3),
+                Langkah("Bila korban tidak sadar dan tidak bernapas, mulai CPR dengan menekan tengah dada.", R.drawable.panduan_nyeri_dada_4)
             )
         ),
         Kondisi(
